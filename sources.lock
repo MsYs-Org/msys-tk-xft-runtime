@@ -1,0 +1,7 @@
+# sha256 size filename url
+2537ba0c86112c8c953f7c09d33f134dd45c0fb3a71f2d7f7691fd301d2c33a6 11922915 tcl9.0.3-src.tar.gz https://prdownloads.sourceforge.net/tcl/tcl9.0.3-src.tar.gz
+bf344efadb618babb7933f69275620f72454d1c8220130da93e3f7feb0efbf9b 4644835 tk9.0.3-src.tar.gz https://prdownloads.sourceforge.net/tcl/tk9.0.3-src.tar.gz
+0a3a880f3fab0ef109c5da0c8c0d8de5a784c5e668aeddd6bfc25c6d43408987 64308 libxft-dev_2.3.2-2_arm64.deb https://deb.debian.org/debian/pool/main/x/xft/libxft-dev_2.3.2-2_arm64.deb
+8872d11ade9fbdc818099ccbc57b8fc06d3d74d33797d6467da60c49b247acc8 366936 libfontconfig-dev_2.13.1-4.2_arm64.deb https://deb.debian.org/debian/pool/main/f/fontconfig/libfontconfig-dev_2.13.1-4.2_arm64.deb
+03a26d1fbdebdb1d9f766ccddb88abc8b72f5b3fafd55eccf3c4049e651ae674 553656 libfreetype-dev_2.10.4+dfsg-1+deb11u1_arm64.deb https://deb.debian.org/debian/pool/main/f/freetype/libfreetype-dev_2.10.4+dfsg-1+deb11u1_arm64.deb
+a4eef4ec6f55bb78ea37a692112ddfa8a963d522c5f639cabd2bc5d728ce3a54 38830 libxrender-dev_0.9.10-1_arm64.deb https://deb.debian.org/debian/pool/main/libx/libxrender/libxrender-dev_0.9.10-1_arm64.deb
