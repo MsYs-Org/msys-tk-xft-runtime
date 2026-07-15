@@ -71,6 +71,22 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn('mv -T "$candidate_stage" "$candidate"', text)
         self.assertIn("commit_complete=1", text)
 
+    def test_build_never_writes_bytecode_and_rejects_cached_candidates(self) -> None:
+        text = (SCRIPTS / "build-target.sh").read_text(encoding="utf-8")
+        self.assertIn(
+            'PYTHONDONTWRITEBYTECODE=1 "$base/bin/python3" -B -',
+            text,
+        )
+        self.assertEqual(text.count('"$base/bin/python3"'), 3)
+        self.assertIn("assert_no_python_cache \"$candidate_stage\"", text)
+        self.assertIn("-type d -name __pycache__", text)
+        self.assertIn("-name '*.pyc'", text)
+        self.assertIn("-name '*.pyo'", text)
+        self.assertLess(
+            text.index('assert_no_python_cache "$candidate_stage"'),
+            text.index('mv -T "$candidate_stage" "$candidate"'),
+        )
+
     def test_stage_runs_the_maintained_doctor_once_and_does_not_activate(self) -> None:
         text = (SCRIPTS / "install-target.sh").read_text(encoding="utf-8")
         self.assertEqual(text.count("msys_tools.dev font-doctor"), 1)

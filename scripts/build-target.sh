@@ -14,6 +14,16 @@ fail() {
     exit "${2:-2}"
 }
 
+assert_no_python_cache() {
+    tree=$1
+    forbidden=$(find "$tree" \( \
+        -type d -name __pycache__ -o \
+        -type f \( -name '*.pyc' -o -name '*.pyo' \) \
+    \) -print -quit)
+    test -z "$forbidden" || \
+        fail "candidate contains forbidden Python cache: ${forbidden#"$tree"/}"
+}
+
 valid_candidate_id() {
     value=$1
     test -n "$value" && test "${#value}" -le 64 || return 1
@@ -337,7 +347,7 @@ test ! -s "$evidence_stage/tkinter.missing-tcltk-symbols.txt" || {
     exit 4
 }
 
-"$base/bin/python3" - \
+PYTHONDONTWRITEBYTECODE=1 "$base/bin/python3" -B - \
     "$candidate_id" "$base" "$candidate_stage" "$candidate" \
     "$src/sources.lock" "$src/scripts/build-target.sh" \
     "$evidence_stage/build.json" <<'PY'
@@ -401,6 +411,11 @@ with open(output, "w", encoding="utf-8") as handle:
     json.dump(record, handle, ensure_ascii=False, indent=2, sort_keys=True)
     handle.write("\n")
 PY
+
+# A candidate is an immutable runtime artifact, not a Python working tree.
+# Reject caches inherited from the base as well as anything generated during
+# this build before either half of the publish transaction becomes visible.
+assert_no_python_cache "$candidate_stage"
 
 build_finished_epoch=$(date +%s)
 printf '%s\n' "$((build_finished_epoch - build_started_epoch))" \
