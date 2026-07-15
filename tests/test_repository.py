@@ -79,6 +79,9 @@ class RepositoryTests(unittest.TestCase):
         self.assertNotRegex(stage_tail, r"pointer-target\.sh['\"]?\s+activate")
         self.assertIn('echo "not activated;', stage_tail)
         self.assertIn("font-doctor.ok", stage_tail)
+        self.assertIn(".msys-tk-xft-runtime.json", stage_tail)
+        self.assertIn("msys.tk-xft-runtime.v1", stage_tail)
+        self.assertIn('\\"font_doctor\\":\\"passed\\"', stage_tail)
         self.assertIn('MSYS_DEV_SSH_KEY="$identity"', stage_tail)
 
     def test_pointer_uses_one_active_generation_for_both_stable_links(self) -> None:

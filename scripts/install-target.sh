@@ -216,6 +216,11 @@ MSYS_DEV_SSH_CONTROL_PERSIST=2h \
 # Only a successful maintained probe creates the activation gate.
 remote "set -eu; marker='$remote_root/evidence/$candidate_id/font-doctor.ok'; printf '%s\n' accepted > \"\$marker.new\"; mv -T \"\$marker.new\" \"\$marker\""
 
+# The formal Release composer accepts only a complete runtime carrying this
+# post-probe attestation.  The candidate id alphabet is validated above, so the
+# compact JSON can be emitted without a second serialization dependency.
+remote "set -eu; marker='$remote_root/candidates/$candidate_id/.msys-tk-xft-runtime.json'; printf '%s\n' '{\"schema\":\"msys.tk-xft-runtime.v1\",\"candidate_id\":\"$candidate_id\",\"xft_backend\":\"libXft.so.2\",\"font_doctor\":\"passed\"}' > \"\$marker.new\"; chmod 0644 \"\$marker.new\"; mv -T \"\$marker.new\" \"\$marker\""
+
 echo "install-target: verified candidate $candidate_id"
 echo "candidate: $remote_root/candidates/$candidate_id"
 echo "not activated; explicit command: $0 activate $target $candidate_id"
